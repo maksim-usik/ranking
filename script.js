@@ -1,23 +1,39 @@
 "use strict";
 
-let normalnazmienna=0;
-function dodajpunkty(){
-    normalnazmienna=normalnazmienna+49658753;
-    document.getElementById("counter-display").textContent= normalnazmienna;
-}
-function resetPunktow(){
-    normalnazmienna=0;
-    document.getElementById("counter-display").textContent= normalnazmienna;
-}
-let zl =["1zł","1000zł","10000zł","1000000zł","10000000000zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1000zł","1000zł","1000zł","1000zł","1000zł","1000zł","10000zł","10000zł","10000zł","10000zł","10000zł","10000000000zł","10000000000zł","10000000000zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł","1zł",S] 
+let avatar = document.getElementById("avatar");
+let name = document.getElementById("name");
+let opis = document.getElementById("description");
+let toggleBtn = document.getElementById("toggle-btn");
 
-function lotozl(){
-     let item = Math.floor(Math.random()*zl.length);
-     document.getElementById("random-display").textContent = zl[item];
-}
+toggleBtn.addEventListener("click", function () {
 
+    if (document.body.classList.contains("Admin")) {
 
-// TODO: utwórz zmienną przechowującą stan licznika
-// TODO: napisz funkcję addPoint, która zwiększa licznik o 1 i aktualizuje wyświetlacz
-// TODO: utwórz tablicę z elementami do losowania
-// TODO: napisz funkcję drawItem, która losuje element z tablicy i wyświetla go
+        name.textContent = "Twurca";
+        opis.textContent = "Twurca gry";
+        avatar.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaXGJaovOFPduTp7DZR36LkhyuVSbL2c0462rKXR8W4VzPdRN9zyoT7P0Q&s=10";
+
+        document.body.classList.replace("Admin", "Twurca");
+
+    } 
+    
+    else if (document.body.classList.contains("Twurca")) {
+
+        name.textContent = "Gracz";
+        opis.textContent = "Zwykly gracz";
+        avatar.src = "https://kompulsator.pl/media/og/anarchia-gg-minecraft-jak-uzywac-komend-do-teleportu.jpg"
+        document.body.classList.replace("Twurca", "Gracz");
+
+    } 
+    
+    else if (document.body.classList.contains("Gracz")) {
+
+        name.textContent = "Admin";
+        opis.textContent = "tryb: Zaufana osoba ktorej wydano adm";
+        avatar.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTu8-YungQ5JT-hqfl3G2gZ-LUBXpwXd3eqFtX9j7kM4P75cFvtWKdwaz4&s=10";
+
+        document.body.classList.replace("Gracz", "Admin");
+
+    }
+
+});
