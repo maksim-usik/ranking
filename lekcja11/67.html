@@ -1,0 +1,44 @@
+ <!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formularz</title>
+</head>
+<body>
+
+    <h1>Napisz do nas</h1>
+
+    <form id="formularz">
+
+        <label for="name">Imię</label>
+        <input id="name" type="text" required>
+
+        <label for="email">E-mail</label>
+        <input id="email" type="email" required>
+
+        <label for="message">Wiadomość</label>
+        <textarea id="message" rows="5" required></textarea>
+
+        <button type="submit">Wyślij</button>
+
+    </form>
+    <div id="result"></div>
+
+<script>
+const formularz = document.getElementById("formularz");
+
+formularz.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.getElementById("result").innerHTML =
+        "<h2>Wysłano wiadomość!</h2><p>Dziękujemy za kontakt.</p>";
+
+    formularz.reset();
+});
+</script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
